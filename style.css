@@ -118,6 +118,8 @@ code{font: .875rem/1.5 Consolas,monospace;overflow-wrap:anywhere}
 .note{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);border-radius:12px;background:#faf9f7;color:#131314;box-shadow:0 6px 40px #0008;padding:13px 20px;z-index:8;font-size:.92rem;max-width:92vw;overflow-wrap:anywhere;user-select:text}
 html[lang=th] :is(nav,.btn,select,.section-head h2,dt,footer,.note,.kicker){font-family:"Leelawadee UI",Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.45}
 html[lang=th] .kicker{font-size:1rem}
+.card h3[lang=th],#cert-title[lang=th],#info[lang=th],#issuer[lang=th]{font-family:"Leelawadee UI",Tahoma,Arial,sans-serif;letter-spacing:0;line-height:1.45}
+#info,#course-code{line-height:1.45;overflow-wrap:anywhere}
 html[lang=th] .btn{font-size:1rem}
 @media(min-width:1850px){.scenery{background-size:1920px auto;background-position:55% center;mask-image:linear-gradient(90deg,transparent calc(50% - 950px),black calc(50% - 750px),black calc(50% + 750px),transparent calc(50% + 950px))}}
 @media(max-width:1150px){
@@ -153,7 +155,7 @@ html[lang=th] .btn{font-size:1rem}
  .metadata h2{margin-top:20px}
  dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
  dl>div{margin:0}
- dl>div:last-child{grid-column:1/-1}
+ dl>div:nth-child(n+4){grid-column:1/-1}
  dd{font-size:.94rem}
  .detail-bar{position:sticky;top:0;z-index:1;background:#131314;padding:9px 16px 9px 21px}
 }

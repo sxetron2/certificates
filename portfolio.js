@@ -3,14 +3,16 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const labels = {
   en: {
-    profile:'Overview', certs:'Certifications', share:'Share profile', eyebrow:'Cybersecurity Portfolio',
+    profile:'Overview', certs:'Certifications', share:'Share profile', eyebrow:'Certificate Portfolio',
+    info:'Course details', courseCode:'Course code',
     browse:'View certificates', download:'Download CV', sort:'Sort certificates', recent:'Newest first', old:'Oldest first',
     az:'Name A–Z', view:'Layout', grid:'Grid view', list:'List view', top:'Back to top', close:'Close',
     zoom:'Enlarge certificate', issuer:'Issued by', holder:'Issued to', date:'Issue date', serial:'Credential ID',
     copyID:'Copy credential ID', pass:'Share', pdf:'Open PDF', copied:'Link copied', idCopied:'Credential ID copied'
   },
   th: {
-    profile:'หน้าแรก', certs:'ใบรับรอง', share:'แชร์โปรไฟล์', eyebrow:'แฟ้มผลงานด้านความปลอดภัยไซเบอร์',
+    profile:'หน้าแรก', certs:'ใบรับรอง', share:'แชร์โปรไฟล์', eyebrow:'แฟ้มสะสมใบรับรอง',
+    info:'รายละเอียดหลักสูตร', courseCode:'รหัสหลักสูตร',
     browse:'ดูใบรับรอง', download:'ดาวน์โหลด CV', sort:'เรียงใบรับรอง', recent:'ใหม่สุดก่อน', old:'เก่าสุดก่อน',
     az:'ชื่อ A–Z', view:'มุมมอง', grid:'แบบตาราง', list:'แบบรายการ', top:'กลับด้านบน', close:'ปิด',
     zoom:'ขยายใบรับรอง', issuer:'ออกโดย', holder:'ผู้ได้รับใบรับรอง', date:'วันที่ออก', serial:'รหัสใบรับรอง',
@@ -35,9 +37,16 @@ function dateText(record, full=false) {
 function icon(id){
   return '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 }
+function localized(item, key){
+  return lang==='th' && item[key+'Th'] ? item[key+'Th'] : item[key];
+}
+function setField(el, item, key){
+  el.lang = lang==='th' && item[key+'Th'] ? 'th' : 'en';
+  el.textContent = localized(item,key) || '';
+}
 function paintCards(){
   const order = $('#sort').value;
-  const items = portfolio.credentials.slice().sort((a,b) => order === 'name' ? a.title.localeCompare(b.title,'en') :
+  const items = portfolio.credentials.slice().sort((a,b) => order === 'name' ? localized(a,'title').localeCompare(localized(b,'title'),lang) :
     order === 'new' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
   cards.replaceChildren();
   $('#total').textContent = items.length;
@@ -46,12 +55,12 @@ function paintCards(){
     link.className = 'card';
     link.href = '#certificate/' + item.slug;
     link.setAttribute('aria-haspopup','dialog');
-    link.setAttribute('aria-label',item.code+' · '+item.title+' · '+dateText(item));
+    link.setAttribute('aria-label',item.code+' · '+localized(item,'title')+' · '+dateText(item));
     link.innerHTML = '<div class="picture"><img alt=""><span class="expand">'+icon('expand')+
       '</span></div><div class="card-body"><h3 lang="en"></h3><p lang="en"></p><time>'+icon('calendar')+'</time></div>';
     link.querySelector('img').src = item.slug+'.webp';
-    link.querySelector('h3').textContent = item.title;
-    link.querySelector('p').textContent = item.issuer;
+    setField(link.querySelector('h3'),item,'title');
+    setField(link.querySelector('p'),item,'issuer');
     link.querySelector('time').dateTime = item.date;
     link.querySelector('time').append(dateText(item));
     link.addEventListener('click',e=>{
@@ -105,15 +114,20 @@ function route(){
   }
   document.title = active.code+' | '+portfolio.name;
   $('#code').textContent = active.code;
-  $('#cert-title').textContent = active.title;
+  setField($('#cert-title'),active,'title');
   $('#issued').textContent = dateText(active,true);
-  $('#serial').textContent = active.code+'-'+active.serial;
-  $('#issuer').textContent = active.issuer;
+  $('#serial').closest('div').hidden = !active.serial;
+  $('#serial').textContent = active.serial ? active.code+'-'+active.serial : '';
+  setField($('#issuer'),active,'issuer');
+  $('#info').closest('div').hidden = !active.info;
+  setField($('#info'),active,'info');
+  $('#course-code').closest('div').hidden = !active.courseCode;
+  $('#course-code').textContent = active.courseCode ? active.courseCode + (active.pds ? ' · PDS '+active.pds : '') : '';
   // Use a fresh image so a previous credential can never appear under a new title.
   const image = new Image();
   image.id='preview-img';
   image.decoding='sync';
-  image.alt=portfolio.name+' · '+active.title;
+  image.alt=portfolio.name+' · '+localized(active,'title');
   image.src=active.slug+'.webp';
   $('#preview-img').replaceWith(image);
   $('#pdf').href=active.slug+'.pdf';
@@ -131,7 +145,7 @@ function enlarge(){
   const enlarged=$('#preview-img').cloneNode();
   enlarged.id='large-img';
   $('#large-img').replaceWith(enlarged);
-  zoom.setAttribute('aria-label',active.title);
+  zoom.setAttribute('aria-label',localized(active,'title'));
   zoom.showModal();
   zoom.scrollLeft=0;
   zoom.scrollTop=0;
@@ -152,7 +166,7 @@ async function share(cert){
   const url=location.protocol==='file:'?new URL('https://sxetron2.github.io/certificates/'):new URL(home);
   if(cert)url.hash='certificate/'+cert.slug;
   if(navigator.share){
-    try { await navigator.share({title:cert?cert.title+' · '+portfolio.name:portfolio.name,url:url.href});return }
+    try { await navigator.share({title:cert?localized(cert,'title')+' · '+portfolio.name:portfolio.name,url:url.href});return }
     catch(err){if(err.name==='AbortError')return}
   }
   await copyText(url.href,'copied');

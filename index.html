@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Suttipat Joysrithong’s cybersecurity certifications from CyberWarFare Labs. Red Team, Blue Team, multi-cloud security and Kubernetes.">
-  <meta property="og:title" content="Suttipat Joysrithong | Cybersecurity Portfolio">
-  <meta property="og:description" content="Explore cybersecurity certifications in red teaming, blue teaming, multi-cloud security and Kubernetes.">
+  <meta name="description" content="Suttipat Joysrithong’s certificates and training in aviation, cybersecurity and electronics.">
+  <meta property="og:title" content="Suttipat Joysrithong | Certificate Portfolio">
+  <meta property="og:description" content="Certificates and training in aviation, cybersecurity and electronics.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sxetron2.github.io/certificates/horizon.webp">
-  <title>Suttipat Joysrithong | Cybersecurity Portfolio</title>
+  <title>Suttipat Joysrithong | Certificate Portfolio</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="credentials.js"></script>
-  <script defer src="portfolio.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="credentials.js?v=3"></script>
+  <script defer src="portfolio.js?v=3"></script>
 </head>
 <body id="overview">
   <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,18 +54,18 @@
     <section class="hero" aria-labelledby="name">
       <div class="scenery" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="kicker" data-i="eyebrow">Cybersecurity Portfolio</p>
+        <p class="kicker" data-i="eyebrow">Certificate Portfolio</p>
         <h1 id="name" lang="en">Suttipat<br>Joysrithong<span>.</span></h1>
-        <p class="topics" lang="en">Red Team <i></i> Blue Team <i></i> Cloud Security</p>
+        <p class="topics" lang="en">Aviation <i></i> Cybersecurity <i></i> Electronics</p>
         <div class="ctas">
           <a href="#certifications" class="btn primary"><svg aria-hidden="true"><use href="#medal"/></svg><span data-i="browse">View certificates</span></a>
-          <a href="cv.pdf" class="btn" download><svg aria-hidden="true"><use href="#download"/></svg><span data-i="download">Download CV</span></a>
+          <a href="cv.pdf?v=3" class="btn" download="cv.pdf"><svg aria-hidden="true"><use href="#download"/></svg><span data-i="download">Download CV</span></a>
         </div>
       </div>
     </section>
     <section class="wrap collection" id="certifications" aria-labelledby="collection-title">
       <div class="section-head">
-        <h2 id="collection-title"><span data-i="certs">Certifications</span><span id="total">4</span></h2>
+        <h2 id="collection-title"><span data-i="certs">Certifications</span><span id="total">7</span></h2>
         <div class="tools">
           <div class="sort">
             <select id="sort" aria-label="Sort certificates" data-label="sort">
@@ -82,7 +82,12 @@
         </div>
       </div>
       <div id="cards" class="cards"></div>
-      <noscript><p>CyberWarFare Labs · 2025</p><p><a href="crta.pdf">CRTA</a> · <a href="k8s-rta.pdf">K8s-RTA</a> · <a href="mcbta.pdf">MCBTA</a> · <a href="mcrta.pdf">MCRTA</a></p></noscript>
+      <noscript>
+        <p><a href="aircraft-systems.pdf">Aircraft Armament Systems Apprentice Course</a></p>
+        <p><a href="air-operations.pdf">Air Operations Course, Class 4</a></p>
+        <p><a href="crta.pdf">CRTA</a> · <a href="k8s-rta.pdf">K8s-RTA</a> · <a href="mcbta.pdf">MCBTA</a> · <a href="mcrta.pdf">MCRTA</a></p>
+        <p><a href="electronics.pdf">Basic Knowledge of Electronics and Digital</a></p>
+      </noscript>
     </section>
   </main>
   <footer class="wrap"><span>© Suttipat Joysrithong</span><a href="#overview" data-i="top">Back to top</a></footer>
@@ -102,6 +107,8 @@
           <div><dt data-i="holder">Issued to</dt><dd>Suttipat Joysrithong</dd></div>
           <div><dt data-i="issuer">Issued by</dt><dd id="issuer"></dd></div>
           <div><dt data-i="date">Issue date</dt><dd id="issued"></dd></div>
+          <div hidden><dt data-i="info">Course details</dt><dd id="info"></dd></div>
+          <div hidden><dt data-i="courseCode">Course code</dt><dd id="course-code"></dd></div>
           <div><dt data-i="serial">Credential ID</dt><dd><code id="serial"></code><button class="square copy-id" data-label="copyID"><svg aria-hidden="true"><use href="#copy"/></svg></button></dd></div>
         </dl>
         <div class="detail-buttons">
