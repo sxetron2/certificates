@@ -109,8 +109,13 @@ function route(){
   $('#issued').textContent = dateText(active,true);
   $('#serial').textContent = active.code+'-'+active.serial;
   $('#issuer').textContent = active.issuer;
-  $('#preview-img').src=active.slug+'.webp';
-  $('#preview-img').alt=portfolio.name+' · '+active.title;
+  // Use a fresh image so a previous credential can never appear under a new title.
+  const image = new Image();
+  image.id='preview-img';
+  image.decoding='sync';
+  image.alt=portfolio.name+' · '+active.title;
+  image.src=active.slug+'.webp';
+  $('#preview-img').replaceWith(image);
   $('#pdf').href=active.slug+'.pdf';
   if(!detail.open)detail.showModal();
   detail.scrollTop=0;
@@ -123,8 +128,9 @@ function dismiss(){
   }
 }
 function enlarge(){
-  $('#large-img').src=$('#preview-img').src;
-  $('#large-img').alt=$('#preview-img').alt;
+  const enlarged=$('#preview-img').cloneNode();
+  enlarged.id='large-img';
+  $('#large-img').replaceWith(enlarged);
   zoom.setAttribute('aria-label',active.title);
   zoom.showModal();
   zoom.scrollLeft=0;

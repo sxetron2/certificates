@@ -98,7 +98,8 @@ body:has(dialog[open]){overflow:hidden}
 .square:hover{background:#ffffff20;color:white}
 .detail-body{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:clamp(22px,2.45vw,46px);padding:clamp(20px,2.35vw,38px)}
 .preview{position:relative;display:block;cursor:zoom-in;overflow:hidden;width:100%;border-radius:12px}
-.preview img{width:100%}
+.preview img{width:100%;aspect-ratio:auto 1.404;clip-path:inset(0 round 3.7% / 5.2%)}
+.picture img{clip-path:inset(0 round 3.7% / 5.2%)}
 .metadata{min-width:0}
 .metadata h2{font-size:clamp(1.5rem,2.1vw,2rem);letter-spacing:-.032em;line-height:1.17}
 dl{margin:21px 0 24px}
@@ -163,7 +164,7 @@ html[lang=th] .btn{font-size:1rem}
  .actions{gap:21px}
  .share-profile{width:auto;padding-inline:12px;font-size:.875rem;height:37px}
  .share-profile span{display:inline}
- .hero .wrap{min-height:0;padding:37px 0 clamp(157px,44vw,209px)}
+ .hero .wrap{min-height:0;padding:37px 0 clamp(185px,51vw,253px)}
  .scenery{inset:auto 0 0;height:clamp(220px,63vw,320px);background-position:81% bottom;mask-image:linear-gradient(to bottom,transparent 0%,black 24%)}
  .hero:after{background:linear-gradient(180deg,#000 0%,#000 51%,transparent 72%)}
  h1{font-size:clamp(2.92rem,14.3vw,4.5rem);margin:19px 0 16px -.045em;line-height:1.02}
